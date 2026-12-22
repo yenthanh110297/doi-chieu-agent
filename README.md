@@ -72,6 +72,15 @@ Giao diện web gồm `public/index.html` (trang) và `index.py` (API FastAPI). 
 
 Streamlit không chạy trên Vercel vì cần máy chủ chạy liên tục và giữ kết nối mở. File `streamlit_app.py` vẫn giữ lại để chạy trên máy hoặc Streamlit Community Cloud.
 
+## Giao diện web (Metro Ledger)
+
+Giao diện 4 trang (Dashboard, Document Checkpoint, Investigation Center, Decision Desk) nằm ở `public/app.css` và `public/app.js`, dùng chung cho cả hai cách chạy:
+
+- `index.html` ở thư mục gốc: bản GitHub Pages, Python chạy trong trình duyệt bằng Pyodide.
+- `public/index.html` + `index.py`: bản có máy chủ FastAPI (chạy trên máy hoặc Vercel).
+
+Giao diện không chứa logic nghiệp vụ, chỉ gọi 4 hàm trong `agent/web.py`. Số liệu Dashboard lấy từ lịch sử đối chiếu lưu trong trình duyệt (localStorage).
+
 ## Đưa lên GitHub Pages (chỉ cần GitHub)
 
 File `index.html` ở thư mục gốc là bản chạy hoàn toàn trong trình duyệt: code Python trong `agent/` được chạy bằng Pyodide, các thư viện cần thêm nằm sẵn trong `wheels/`, bộ chứng từ mẫu nằm trong `data/bo_mau.zip`. Không cần máy chủ, file PDF người dùng tải lên không rời khỏi máy họ. Bản này chỉ có chế độ mô phỏng.

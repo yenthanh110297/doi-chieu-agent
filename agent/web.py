@@ -7,6 +7,7 @@ Không phụ thuộc FastAPI.
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 import tempfile
 import time
 from pathlib import Path
@@ -110,9 +111,12 @@ def _ket_qua_cho_web(kq: KetQua) -> dict:
                      "trang_thai_ten": TEN_TRANG_THAI[k.trang_thai] if k else "",
                      "ly_do": k.ly_do if k else "", "can_cu": can_cu})
     po = kq.bo_chung_tu.don_dat_hang
+    bo = kq.bo_chung_tu
     return {
+        **_du_lieu_hien_thi_them(kq),
         "quyet_dinh": kq.quyet_dinh.value, "ten_quyet_dinh": TEN_QUYET_DINH[kq.quyet_dinh],
-        "tom_tat": tom_tat, "ly_do_phu": ly_do_phu,
+        "tom_tat": tom_tat, "ly_do_phu": ly_do_phu, "ly_do_quyet_dinh": kq.ly_do_quyet_dinh,
+        "canh_bao_doc": [f"{ct.file}: {c}" for ct in bo.tat_ca() for c in ct.canh_bao],
         "hoa_don_doi": fmt(doi) + " đ" if doi is not None else "-",
         "nen_tra": fmt(kq.so_tien_nen_tra) + " đ" if kq.so_tien_nen_tra is not None else "-",
         "chenh_lech": (fmt(chenh) if chenh else "0") + " đ",
@@ -122,6 +126,86 @@ def _ket_qua_cho_web(kq: KetQua) -> dict:
         "ket_qua_goc": kq.model_dump(mode="json"),
     }
 
+
+# ---------------------------------------------------------------- dữ liệu chỉ để hiển thị
+# Phần dưới chỉ sắp xếp lại kết quả đã có cho dễ nhìn (bảng so sánh, dòng thời gian công cụ).
+# Không tính lại hay thay đổi bất kỳ kết luận nào.
+
+# loại lệch -> các ô cần tô trong bảng so sánh
+_O_BI_LECH = {
+    "GIAO_THIEU": ("pg_sl",), "GIAO_THUA": ("pg_sl",), "HD_TINH_DU": ("pg_sl", "hd_sl"),
+    "HD_VUOT_DON": ("po_sl", "hd_sl"), "LECH_DON_GIA": ("po_gia", "hd_gia"), "SAI_THANH_TIEN": ("hd_tt",),
+    "LECH_DON_VI": ("dvt",), "THIEU_MAT_HANG": ("pg_sl", "hd_sl"),
+    "MAT_HANG_LA": ("po_sl", "pg_sl", "hd_sl", "po_gia", "hd_gia", "hd_tt"),
+}
+_MUC = {"DA_GIAI_THICH": 1, "CAN_HOI_NCC": 2, "DANG_NGO": 3}
+
+
+def _nang(cu: str | None, moi: str) -> str:
+    return moi if _MUC.get(moi, 0) > _MUC.get(cu or "", 0) else cu
+
+
+def _du_lieu_hien_thi_them(kq: KetQua) -> dict:
+    bo = kq.bo_chung_tu
+    po, pg, hd = bo.don_dat_hang, bo.phieu_giao, bo.hoa_don
+    tt = {k.ma_lech: k.trang_thai.value for k in kq.ket_luan_code}
+
+    # các ô bị lệch, theo mã hàng
+    o_lech: dict[str, dict[str, str]] = {}
+    tong_lech: dict[str, str] = {}
+    for d in kq.diem_lech:
+        muc = tt.get(d.ma, "DANG_NGO")
+        if d.ma_hang:
+            for o in _O_BI_LECH.get(d.loai.value, ()):
+                o_lech.setdefault(d.ma_hang, {})[o] = _nang(o_lech.get(d.ma_hang, {}).get(o), muc)
+        elif d.loai.value in ("SAI_TONG", "SAI_VAT"):
+            for o in (("tien_thue",) if d.loai.value == "SAI_VAT" else ("tong_tien_hang", "tong_thanh_toan")):
+                tong_lech[o] = _nang(tong_lech.get(o), muc)
+        elif d.loai.value == "LECH_THAM_CHIEU":
+            tong_lech["tham_chieu"] = _nang(tong_lech.get("tham_chieu"), muc)
+
+    def _dong(ct, ma):
+        return [x for x in (ct.dong_hang if ct else []) if x.ma_hang == ma]
+
+    thu_tu = [d.ma_hang for d in (po.dong_hang if po else [])]
+    for ct in (pg, hd):
+        thu_tu += [d.ma_hang for d in (ct.dong_hang if ct else []) if d.ma_hang not in thu_tu]
+    hang = []
+    for ma in dict.fromkeys(thu_tu):
+        a, b, c = _dong(po, ma), _dong(pg, ma), _dong(hd, ma)
+        mau = (a or c or b)[0]
+        sl = lambda ds: fmt(sum((x.so_luong for x in ds), Decimal(0))) if ds else "–"  # noqa: E731
+        lech = o_lech.get(ma, {})
+        hang.append({
+            "ma_hang": ma, "ten_hang": mau.ten_hang, "dvt": mau.don_vi,
+            "o": {"po_sl": sl(a), "pg_sl": sl(b) if pg else "–", "hd_sl": sl(c),
+                  "po_gia": fmt(a[0].don_gia) if a and a[0].don_gia is not None else "–",
+                  "hd_gia": fmt(c[0].don_gia) if c and c[0].don_gia is not None else "–",
+                  "hd_tt": fmt(c[0].thanh_tien) if c and c[0].thanh_tien is not None else "–"},
+            "lech": lech, "muc": max(lech.values(), key=lambda m: _MUC[m]) if lech else "",
+        })
+
+    tong = []
+    if hd:
+        for khoa, nhan in (("tong_tien_hang", "Tổng tiền hàng"), ("tien_thue", "Tiền thuế GTGT"),
+                           ("tong_thanh_toan", "Tổng thanh toán")):
+            gt = getattr(hd, khoa)
+            tong.append({"nhan": nhan, "gia_tri": fmt(gt) if gt is not None else "–", "lech": tong_lech.get(khoa, "")})
+
+    dem = {m: sum(1 for v in tt.values() if v == m) for m in _MUC}
+    return {
+        "thong_tin": {
+            "so_don": po.so_chung_tu if po else None, "nha_cung_cap": po.nha_cung_cap if po else None,
+            "ngay_don": po.ngay if po else None, "so_phieu_giao": pg.so_chung_tu if pg else None,
+            "ngay_giao": pg.ngay if pg else None, "so_hoa_don": hd.so_chung_tu if hd else None,
+            "ngay_hoa_don": hd.ngay if hd else None, "thue_suat": fmt(hd.thue_suat * 100) + "%"
+            if hd and hd.thue_suat is not None else None,
+            "lech_tham_chieu": tong_lech.get("tham_chieu", ""),
+        },
+        "bang_so_sanh": hang, "dong_tong": tong, "dem": dem,
+        "cong_cu": [{"ten": g.ten, "tham_so": g.tham_so, "ket_qua": g.ket_qua} for g in kq.lan_goi_cong_cu],
+        "can_nguoi_kiem": kq.quyet_dinh.value != "CO_THE_THANH_TOAN",
+    }
 
 
 # ---------------------------------------------------------------- các thao tác

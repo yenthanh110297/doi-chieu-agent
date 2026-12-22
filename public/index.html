@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Ledger · Document Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M13 3c2 0 3 3 3 8v4h-6v-4c0-5 1-8 3-8z' fill='%2345B5AA'/%3E%3Cpath d='M27 3c-2 0-3 3-3 8v4h6v-4c0-5-1-8-3-8z' fill='%23F4A340'/%3E%3Cpath d='M20 12 7 16v9c0 7 6 11 13 13 7-2 13-6 13-13v-9z' fill='%23247BA0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript>Trang này cần bật JavaScript.</noscript>
+<script>
+/* Cổng gọi xử lý qua máy chủ FastAPI (index.py). Dùng khi chạy trên máy hoặc trên Vercel. */
+(() => {
+  let baoTrangThai = () => {};
+  async function goi(url, opts) {
+    const r = await fetch(url, opts);
+    if (!r.ok) { let m = "Có lỗi xảy ra (" + r.status + ")"; try { const j = await r.json(); m = j.detail || m; } catch (e) {} throw new Error(m); }
+    return r;
+  }
+  window.API = {
+    ready: Promise.resolve().then(() => baoTrangThai("ok", "Máy chủ sẵn sàng")),
+    onStatus(cb) { baoTrangThai = cb; },
+    async mau() { return (await goi("/api/mau")).json(); },
+    async doc({bo_mau, dung_llm, tep}) {
+      const fd = new FormData(); fd.append("bo_mau", bo_mau || ""); fd.append("dung_llm", !!dung_llm);
+      for (const [k, f] of Object.entries(tep || {})) if (f) fd.append(k, f);
+      return (await goi("/api/doc", {method: "POST", body: fd})).json();
+    },
+    async doiChieu(yc) { return (await goi("/api/doi-chieu", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(yc)})).json(); },
+    async pdf(kq) { return (await goi("/api/pdf", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(kq)})).blob(); },
+  };
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

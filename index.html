@@ -3,194 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent đối chiếu chứng từ</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%232f5d3a'/><path d='M30 52l13 13 27-30' stroke='%23f6f0e3' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<style>
-:root{--xanh:#2f5d3a;--xanh2:#4f7f52;--xanh-nhat:#e3ecdc;--be:#f6f0e3;--be2:#ebe2cd;--be-sang:#fbf8f1;
-  --vien:#d8cbab;--chu:#2b2b26;--chu-nhat:#6b675c;--vang:#8a5a00;--vang-nen:#f8ecd2;--do:#9a3324;--do-nen:#f5e1da}
-*{box-sizing:border-box}
-input[type=radio],input[type=checkbox]{accent-color:var(--xanh)}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--be);color:var(--chu);font-size:15px;line-height:1.5}
-.khung{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
-aside{background:var(--be2);border-right:1px solid var(--vien);padding:28px 22px}
-aside h3{color:var(--xanh);font-size:15px;margin:22px 0 8px}
-aside h3:first-child{margin-top:0}
-aside label{display:block;font-size:14px;margin:6px 0;cursor:pointer}
-aside .ghi-chu{font-size:12.5px;color:var(--chu-nhat);margin-top:6px}
-select,input[type=text],textarea{width:100%;font:inherit;color:var(--chu);background:#fff;border:1px solid var(--vien);border-radius:9px;padding:8px 10px}
-select:focus,input:focus,textarea:focus{outline:2px solid var(--xanh2);outline-offset:0;border-color:var(--xanh2)}
-.o-file{margin-bottom:10px}
-.o-file span{display:block;font-size:13px;color:var(--chu-nhat);margin-bottom:3px}
-.o-file input{font-size:12.5px;width:100%}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
-.nut-chinh{background:var(--xanh);color:#fff}
-.nut-chinh:hover{background:#264d30}
-.nut-chinh:disabled{opacity:.55;cursor:wait}
-.nut-phu{background:var(--be-sang);color:var(--xanh);border:1px solid var(--vien)}
-.rong{width:100%}
-main{padding:28px 40px 60px;max-width:1240px}
-.banner{background:linear-gradient(120deg,var(--xanh),var(--xanh2));color:#fff;border-radius:14px;padding:22px 28px;margin-bottom:18px}
-.banner h1{margin:0 0 4px;font-size:26px}
-.banner p{margin:0;color:var(--xanh-nhat);font-size:14.5px}
-.buoc{display:flex;gap:10px;margin-bottom:18px}
-.buoc div{flex:1;padding:10px 14px;border-radius:10px;background:var(--be-sang);border:1px solid var(--vien);color:#8a836f;font-size:14px}
-.buoc b{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
-.buoc .on{background:var(--xanh);border-color:var(--xanh);color:#fff}
-.buoc .xong{background:var(--xanh-nhat);border-color:#b9cfb0;color:var(--xanh)}
-.the{background:var(--be-sang);border:1px solid var(--vien);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-.trong{text-align:center;padding:38px 20px;color:var(--chu-nhat)}
-.trong b{display:block;color:var(--xanh);font-size:17px;margin-bottom:6px}
-.tieu-de{color:var(--xanh);font-size:21px;font-weight:700;margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--vien)}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--vien);margin-bottom:14px}
-.tabs button{background:none;border-radius:8px 8px 0 0;padding:9px 14px;color:var(--chu-nhat);font-weight:600}
-.tabs button.on{background:var(--be2);color:var(--xanh)}
-.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;margin-bottom:14px}
-.luoi.bon{grid-template-columns:repeat(4,1fr)}
-.luoi span{display:block;font-size:13px;color:var(--chu-nhat);margin-bottom:3px}
-.canh-bao{background:var(--vang-nen);color:var(--vang);border-radius:9px;padding:8px 12px;margin-bottom:8px;font-size:14px}
-.loi{background:var(--do-nen);color:var(--do);border-radius:9px;padding:10px 14px;margin-bottom:12px}
-table.sua{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
-table.sua th{text-align:left;font-weight:600;color:var(--chu-nhat);font-size:13px;padding:6px}
-table.sua td{padding:3px}
-table.sua input{padding:6px 8px;border-radius:7px}
-table.sua .vi-tri{font-size:12px;color:var(--chu-nhat);white-space:nowrap}
-.xoa{background:none;color:var(--do);padding:4px 8px;font-size:18px;line-height:1}
-.xac-nhan{display:flex;gap:8px;align-items:flex-start;margin:14px 0 4px;font-size:14px}
-.ket-luan{border-radius:12px;padding:18px 22px;margin-bottom:14px;border-left:7px solid}
-.ket-luan .nhan{font-size:12px;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
-.ket-luan .qd{font-size:25px;font-weight:700;margin:2px 0 6px}
-.ket-luan ul{margin:6px 0 0;padding-left:20px;font-size:14px}
-.so-tien{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
-.so-tien div{background:var(--be-sang);border:1px solid var(--vien);border-radius:12px;padding:12px 16px}
-.so-tien span{display:block;color:var(--chu-nhat);font-size:13px}
-.so-tien b{font-size:20px}
-table.lech{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border:1px solid var(--vien);border-radius:12px;overflow:hidden}
-table.lech th{background:var(--xanh);color:#fff;text-align:left;padding:10px 12px;font-weight:600}
-table.lech td{padding:10px 12px;vertical-align:top;border-top:1px solid var(--be2)}
-table.lech tr:nth-child(even) td{background:var(--be-sang)}
-.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.can-cu{color:var(--chu-nhat);font-size:12.5px;margin-top:6px}
-.can-cu code{background:#f3ecdc;color:#4b473d;font-size:12px;padding:1px 5px;border-radius:4px}
-details{background:var(--be-sang);border:1px solid var(--vien);border-radius:12px;padding:12px 18px;margin:14px 0}
-details summary{cursor:pointer;font-weight:600;color:var(--xanh)}
-.hang-nut{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.nho{font-size:12.5px;color:var(--chu-nhat)}
-.an{display:none!important}
-.xoay{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:x .8s linear infinite;vertical-align:-2px;margin-right:6px}
-.xoay-xanh{border-color:var(--xanh);border-right-color:transparent}
-@keyframes x{to{transform:rotate(360deg)}}
-@media (max-width:900px){.khung{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--vien)}main{padding:20px 16px}.luoi,.luoi.bon,.so-tien{grid-template-columns:1fr}.buoc{flex-direction:column}table.lech{font-size:13px}}
-</style>
+<title>Metro Ledger · Document Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M13 3c2 0 3 3 3 8v4h-6v-4c0-5 1-8 3-8z' fill='%2345B5AA'/%3E%3Cpath d='M27 3c-2 0-3 3-3 8v4h6v-4c0-5-1-8-3-8z' fill='%23F4A340'/%3E%3Cpath d='M20 12 7 16v9c0 7 6 11 13 13 7-2 13-6 13-13v-9z' fill='%23247BA0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="public/app.css">
 </head>
 <body>
-<div class="khung">
-<aside>
-  <h3>Chứng từ</h3>
-  <label><input type="radio" name="nguon" value="mau" checked> Bộ mẫu có sẵn</label>
-  <label><input type="radio" name="nguon" value="tai"> Tải PDF của tôi</label>
-  <div id="khung-mau" style="margin-top:10px">
-    <select id="chon-bo"></select>
-    <div class="ghi-chu" id="dap-an"></div>
-  </div>
-  <div id="khung-tai" class="an" style="margin-top:10px">
-    <div class="o-file"><span>Đơn đặt hàng</span><input type="file" accept="application/pdf" id="f_don_dat_hang"></div>
-    <div class="o-file"><span>Phiếu giao hàng</span><input type="file" accept="application/pdf" id="f_phieu_giao"></div>
-    <div class="o-file"><span>Hóa đơn</span><input type="file" accept="application/pdf" id="f_hoa_don"></div>
-  </div>
-  <h3>Chế độ</h3>
-  <input type="radio" name="che-do" value="mo-phong" checked class="an">
-  <div class="ghi-chu" style="font-size:13.5px;color:var(--chu)">Mô phỏng, chạy ngay trong trình duyệt của bạn. File PDF không gửi lên máy chủ nào.</div>
-  <div id="trang-thai-tai" class="ghi-chu" style="margin-top:14px"><span class="xoay xoay-xanh"></span>Đang tải bộ máy xử lý (lần đầu mất khoảng 20 đến 40 giây)...</div>
-  <div style="margin-top:16px"><button class="nut-chinh rong" id="nut-doc" disabled>Đọc chứng từ</button></div>
-</aside>
-
-<main>
-  <div class="banner">
-    <h1>Agent đối chiếu chứng từ mua hàng</h1>
-    <p>So đơn đặt hàng, phiếu giao hàng và hóa đơn, tự tra cứu khi thấy lệch, đề xuất cách xử lý kèm bằng chứng.
-      Agent chỉ đề xuất: không tự thanh toán, không tự gửi email.</p>
-  </div>
-  <div class="buoc" id="thanh-buoc"></div>
-  <div id="thong-bao"></div>
-
-  <div id="buoc-1" class="the trong"><b>Chưa có chứng từ</b>Chọn một bộ mẫu hoặc tải 3 file PDF ở thanh bên trái, rồi bấm <i>Đọc chứng từ</i>.</div>
-
-  <div id="buoc-2" class="an">
-    <details id="khung-du-lieu" open>
-      <summary>Dữ liệu máy đọc được (xem và sửa nếu sai)</summary>
-      <p class="nho">Máy có thể đọc sai. Hãy so với file gốc, sửa trực tiếp vào ô nếu cần.</p>
-      <div class="tabs" id="tabs"></div>
-      <div id="noi-dung-tab"></div>
-      <label class="xac-nhan"><input type="checkbox" id="xac-nhan"> Tôi đã đối chiếu dữ liệu trên với file gốc (bỏ qua các cảnh báo đọc không chắc).</label>
-    </details>
-    <button class="nut-chinh" id="nut-doi-chieu">Đối chiếu và điều tra</button>
-  </div>
-
-  <div id="buoc-3" class="an">
-    <div class="tieu-de">Kết luận</div>
-    <div id="ket-luan"></div>
-    <div class="so-tien" id="so-tien"></div>
-    <div class="tieu-de">Bảng thống kê sai lệch</div>
-    <div id="bang-lech"></div>
-    <details id="khung-email" open><summary>Email nháp gửi nhà cung cấp</summary>
-      <p class="nho">Chỉ là bản nháp. Hãy đọc lại, rồi tự gửi bằng email của bạn.</p>
-      <textarea id="email" rows="13"></textarea>
-      <div class="hang-nut"><button class="nut-phu" id="nut-chep">Chép nội dung</button></div>
-    </details>
-    <div class="hang-nut"><button class="nut-chinh" id="nut-pdf">Tải phiếu kết quả (PDF)</button></div>
-    <details id="khung-nhat-ky"><summary>Agent đã tra cứu những gì (dành cho người muốn xem kỹ)</summary><ul id="nhat-ky"></ul></details>
-    <p class="nho" id="che-do"></p>
-  </div>
-</main>
-</div>
-
+<noscript>Trang này cần bật JavaScript.</noscript>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MAU_QD = {CO_THE_THANH_TOAN:["#2f5d3a","#e3ecdc"], HOI_LAI_NHA_CUNG_CAP:["#8a5a00","#f8ecd2"], CHUYEN_NGUOI_KIEM_TRA:["#9a3324","#f5e1da"]};
-const MAU_TT = {DA_GIAI_THICH:["#2f5d3a","#e3ecdc"], CAN_HOI_NCC:["#8a5a00","#f8ecd2"], DANG_NGO:["#9a3324","#f5e1da"]};
-const COT = [["ma_hang","Mã hàng"],["ten_hang","Tên hàng"],["don_vi","ĐVT"],["so_luong","Số lượng"],["don_gia","Đơn giá"],["thanh_tien","Thành tiền"]];
-let duLieu = null, ketQua = null, tabDangMo = "don_dat_hang";
+/* Bản GitHub Pages: không có máy chủ. Code Python của agent (thư mục agent/) chạy ngay trong trình duyệt
+   bằng Pyodide. Các thư viện thêm nằm trong wheels/, bộ chứng từ mẫu trong data/bo_mau.zip.
+   Giao diện dùng chung với bản máy chủ: public/app.css và public/app.js. */
+(() => {
+  const PYODIDE_URL = new URLSearchParams(location.search).get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
+  const FILE_PY = ["decision", "extractor", "investigator", "llm", "matcher", "pdf_reader", "pipeline", "report", "report_pdf", "schema", "tools", "web"];
+  const WHEELS = ["chardet-5.2.0-py3-none-any.whl", "pdfminer.six-20231228-py3-none-any.whl", "pdfplumber-0.11.4-py3-none-any.whl", "reportlab-4.2.5-py3-none-any.whl"];
+  let py = null, baoTrangThai = () => {};
+  const trangThai = (muc, chu) => baoTrangThai(muc, chu);
 
-function veBuoc(n){
-  const ten = ["Chọn và đọc chứng từ","Kiểm tra dữ liệu","Kết quả đối chiếu"];
-  $("#thanh-buoc").innerHTML = ten.map((t,i)=>`<div class="${i+1===n?"on":(i+1<n?"xong":"")}"><b>Bước ${i+1}</b>${t}</div>`).join("");
-}
-function baoLoi(msg){ $("#thong-bao").innerHTML = msg ? `<div class="loi">${esc(msg)}</div>` : ""; }
-function dangChay(nut, co, chu){ nut.disabled = co; nut.innerHTML = co ? `<span class="xoay"></span>${chu}` : chu; }
+  function napScript(src) { return new Promise((ok, loi) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => loi(new Error("Không tải được " + src)); document.head.appendChild(s); }); }
+  async function taiFile(p) { const r = await fetch(p); if (!r.ok) throw new Error("Thiếu file " + p + " trên trang web"); return new Uint8Array(await r.arrayBuffer()); }
 
-// ---------- bộ máy Python trong trình duyệt (Pyodide)
-// Toàn bộ code agent (thư mục agent/) chạy ngay trên máy người xem, không cần máy chủ.
-const PYODIDE_URL = new URLSearchParams(location.search).get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/";
-const FILE_PY = ["decision","extractor","investigator","llm","matcher","pdf_reader","pipeline","report","report_pdf","schema","tools","web"];
-const WHEELS = ["chardet-5.2.0-py3-none-any.whl","pdfminer.six-20231228-py3-none-any.whl","pdfplumber-0.11.4-py3-none-any.whl","reportlab-4.2.5-py3-none-any.whl"];
-let py = null;
-
-function napScript(src){ return new Promise((ok, loi) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => loi(new Error("Không tải được " + src)); document.head.appendChild(s); }); }
-async function taiFile(duong_dan){ const r = await fetch(duong_dan); if(!r.ok) throw new Error("Thiếu file " + duong_dan + " trên trang web"); return new Uint8Array(await r.arrayBuffer()); }
-function trangThai(t){ $("#trang-thai-tai").innerHTML = t; }
-
-async function khoiDongPython(){
-  trangThai('<span class="xoay xoay-xanh"></span>Đang tải Python...');
-  await napScript(PYODIDE_URL + "pyodide.js");
-  py = await loadPyodide({indexURL: PYODIDE_URL});
-  trangThai('<span class="xoay xoay-xanh"></span>Đang cài thư viện...');
-  await py.loadPackage(["micropip","pydantic","pillow","cryptography","charset-normalizer","typing-extensions"]);
-  const micropip = py.pyimport("micropip");
-  for(const w of WHEELS) await micropip.install.callKwargs(new URL("wheels/" + w, location.href).href, {deps:false});
-  trangThai('<span class="xoay xoay-xanh"></span>Đang nạp code agent...');
-  const FS = py.FS;
-  for(const d of ["/app","/app/agent","/app/agent/fonts","/app/data"]) { try{ FS.mkdir(d); }catch(e){} }
-  FS.writeFile("/app/agent/__init__.py", "");
-  await Promise.all([
-    ...FILE_PY.map(async f => FS.writeFile(`/app/agent/${f}.py`, await taiFile(`agent/${f}.py`))),
-    ...["DejaVuSans.ttf","DejaVuSans-Bold.ttf"].map(async f => FS.writeFile(`/app/agent/fonts/${f}`, await taiFile(`agent/fonts/${f}`))),
-    ...["db.json","dap_an.json","bo_mau.zip"].map(async f => FS.writeFile(`/app/data/${f}`, await taiFile(`data/${f}`))),
-  ]);
-  await py.runPythonAsync(`
+  async function khoiDong() {
+    await new Promise(r => setTimeout(r, 0));  // chờ giao diện đăng ký nhận trạng thái
+    trangThai("busy", "Đang tải Python...");
+    await napScript(PYODIDE_URL + "pyodide.js");
+    py = await loadPyodide({indexURL: PYODIDE_URL});
+    trangThai("busy", "Đang cài thư viện...");
+    await py.loadPackage(["micropip", "pydantic", "pillow", "cryptography", "charset-normalizer", "typing-extensions"]);
+    const micropip = py.pyimport("micropip");
+    for (const w of WHEELS) await micropip.install.callKwargs(new URL("wheels/" + w, location.href).href, {deps: false});
+    trangThai("busy", "Đang nạp code agent...");
+    const FS = py.FS;
+    for (const d of ["/app", "/app/agent", "/app/agent/fonts", "/app/data"]) { try { FS.mkdir(d); } catch (e) {} }
+    FS.writeFile("/app/agent/__init__.py", "");
+    await Promise.all([
+      ...FILE_PY.map(async f => FS.writeFile(`/app/agent/${f}.py`, await taiFile(`agent/${f}.py`))),
+      ...["DejaVuSans.ttf", "DejaVuSans-Bold.ttf"].map(async f => FS.writeFile(`/app/agent/fonts/${f}`, await taiFile(`agent/fonts/${f}`))),
+      ...["db.json", "dap_an.json", "bo_mau.zip"].map(async f => FS.writeFile(`/app/data/${f}`, await taiFile(`data/${f}`))),
+    ]);
+    await py.runPythonAsync(`
 import sys, types, json, zipfile
 sys.path.insert(0, "/app")
-sys.modules["pypdfium2"] = types.ModuleType("pypdfium2")  # chỉ dùng để vẽ ảnh trang, ở đây không cần
+sys.modules["pypdfium2"] = types.ModuleType("pypdfium2")  # chỉ dùng để vẽ ảnh trang PDF, ở đây không cần
 zipfile.ZipFile("/app/data/bo_mau.zip").extractall("/app/data")
 from pathlib import Path
 from agent import web
@@ -198,13 +54,13 @@ from agent import web
 def api_mau():
     return json.dumps(web.danh_sach_mau(), ensure_ascii=False)
 
-def api_doc(bo_mau, ten_file_json):
+def api_doc(bo_mau, ten_file_json, dung_llm):
     ten_file = json.loads(ten_file_json)
     files = {}
     for k in ("don_dat_hang", "phieu_giao", "hoa_don"):
         p = Path(f"/app/data/bo_kiem_thu/{bo_mau}/{k}.pdf") if bo_mau else Path(f"/tmp/tai_len/{k}.pdf")
         files[k] = p if (p.exists() and (bo_mau or k in ten_file)) else None
-    return json.dumps(web.doc(files, ten_file, False), ensure_ascii=False)
+    return json.dumps(web.doc(files, ten_file, bool(dung_llm)), ensure_ascii=False)
 
 def api_doi_chieu(s):
     return json.dumps(web.doi_chieu_web(json.loads(s)), ensure_ascii=False)
@@ -212,165 +68,33 @@ def api_doi_chieu(s):
 def api_pdf(s):
     return web.xuat_pdf(json.loads(s))
 `);
-  trangThai("Sẵn sàng.");
-  $("#nut-doc").disabled = false;
-}
+    trangThai("ok", "Sẵn sàng");
+  }
 
-// Giữ nguyên giao diện: các "API" bên dưới được trả lời bởi Python trong trình duyệt
-function traLoi(du_lieu, la_pdf){ return {ok:true, json: async () => du_lieu, blob: async () => new Blob([du_lieu], {type:"application/pdf"})}; }
-async function goiApi(url, opts){
-  if(!py) throw new Error("Bộ máy xử lý chưa tải xong, vui lòng chờ thêm vài giây.");
-  try{
-    if(url === "/api/mau") return traLoi(JSON.parse(py.globals.get("api_mau")()));
-    if(url === "/api/doc"){
-      const fd = opts.body, ten = {};
-      try{ py.FS.mkdir("/tmp/tai_len"); }catch(e){}
-      for(const k of ["don_dat_hang","phieu_giao","hoa_don"]){
-        try{ py.FS.unlink(`/tmp/tai_len/${k}.pdf`); }catch(e){}
-        const f = fd.get(k);
-        if(f && f.size){ py.FS.writeFile(`/tmp/tai_len/${k}.pdf`, new Uint8Array(await f.arrayBuffer())); ten[k] = f.name; }
+  function goiPython(ten, ...thamSo) {
+    try { return py.globals.get(ten)(...thamSo); }
+    catch (e) { console.error(e); const d = String(e.message || e).trim().split("\n"); throw new Error("Lỗi khi xử lý: " + d[d.length - 1]); }
+  }
+
+  window.API = {
+    ready: khoiDong(),
+    onStatus(cb) { baoTrangThai = cb; },
+    async mau() { return JSON.parse(goiPython("api_mau")); },
+    async doc({bo_mau, dung_llm, tep}) {
+      const ten = {};
+      try { py.FS.mkdir("/tmp/tai_len"); } catch (e) {}
+      for (const k of ["don_dat_hang", "phieu_giao", "hoa_don"]) {
+        try { py.FS.unlink(`/tmp/tai_len/${k}.pdf`); } catch (e) {}
+        const f = (tep || {})[k];
+        if (f) { py.FS.writeFile(`/tmp/tai_len/${k}.pdf`, new Uint8Array(await f.arrayBuffer())); ten[k] = f.name; }
       }
-      return traLoi(JSON.parse(py.globals.get("api_doc")(fd.get("bo_mau") || "", JSON.stringify(ten))));
-    }
-    if(url === "/api/doi-chieu") return traLoi(JSON.parse(py.globals.get("api_doi_chieu")(opts.body)));
-    if(url === "/api/pdf"){ const b = py.globals.get("api_pdf")(opts.body); const u8 = b.toJs(); b.destroy(); return traLoi(u8); }
-  }catch(e){
-    console.error(e);
-    const dong = String(e.message || e).trim().split("\n");
-    throw new Error("Lỗi khi xử lý: " + dong[dong.length - 1]);
-  }
-  throw new Error("Không có thao tác " + url);
-}
-
-// ---------- khởi tạo
-async function khoiTao(){
-  veBuoc(1);
-  try{
-    await khoiDongPython();
-    const d = await (await goiApi("/api/mau")).json();
-    $("#chon-bo").innerHTML = d.bo_mau.map(b=>`<option value="${b.bo}" data-dap-an="${esc(b.dap_an)}">${b.bo} · ${esc(b.mo_ta)}</option>`).join("");
-    const capNhat = () => { const o = $("#chon-bo").selectedOptions[0]; $("#dap-an").textContent = o ? "Đáp án mong đợi: " + o.dataset.dapAn : ""; };
-    $("#chon-bo").onchange = capNhat; capNhat();
-  }catch(e){ console.error(e); trangThai(""); baoLoi("Không khởi động được bộ máy xử lý: " + e.message + ". Hãy tải lại trang."); }
-}
-document.querySelectorAll("input[name=nguon]").forEach(r => r.onchange = () => {
-  const tai = document.querySelector("input[name=nguon]:checked").value === "tai";
-  $("#khung-mau").classList.toggle("an", tai); $("#khung-tai").classList.toggle("an", !tai);
-});
-
-// ---------- bước 1: đọc
-$("#nut-doc").onclick = async () => {
-  baoLoi(""); const nut = $("#nut-doc"); dangChay(nut, true, "Đang đọc...");
-  const fd = new FormData();
-  fd.append("dung_llm", document.querySelector("input[name=che-do]:checked").value === "llm");
-  if(document.querySelector("input[name=nguon]:checked").value === "mau"){ fd.append("bo_mau", $("#chon-bo").value); }
-  else{
-    let co = 0;
-    for(const k of ["don_dat_hang","phieu_giao","hoa_don"]){ const f = $("#f_"+k).files[0]; if(f){ fd.append(k, f); co++; } }
-    if(!co){ baoLoi("Hãy chọn ít nhất một file PDF."); dangChay(nut, false, "Đọc chứng từ"); return; }
-  }
-  try{
-    duLieu = await (await goiApi("/api/doc", {method:"POST", body:fd})).json();
-    ketQua = null; tabDangMo = "don_dat_hang";
-    $("#buoc-1").classList.add("an"); $("#buoc-2").classList.remove("an"); $("#buoc-3").classList.add("an");
-    $("#khung-du-lieu").open = true; $("#xac-nhan").checked = false;
-    veTabs(); veBuoc(2);
-  }catch(e){ baoLoi(e.message); }
-  dangChay(nut, false, "Đọc chứng từ");
-};
-
-// ---------- bước 2: xem và sửa
-function veTabs(){
-  const h = duLieu.hien_thi;
-  $("#tabs").innerHTML = ["don_dat_hang","phieu_giao","hoa_don"].map(k => {
-    const ct = h[k], ten = {don_dat_hang:"Đơn đặt hàng",phieu_giao:"Phiếu giao hàng",hoa_don:"Hóa đơn"}[k];
-    const dau = (!ct || ct.canh_bao.length) ? "⚠️ " : "✅ ";
-    return `<button data-tab="${k}" class="${k===tabDangMo?"on":""}">${dau}${ten}</button>`;
-  }).join("");
-  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { luuTab(); tabDangMo = b.dataset.tab; veTabs(); });
-  veNoiDungTab();
-}
-function veNoiDungTab(){
-  const ct = duLieu.hien_thi[tabDangMo], o = $("#noi-dung-tab");
-  if(!ct){ o.innerHTML = `<div class="loi">Không có file này.</div>`; return; }
-  const cot = COT.filter(([k]) => ct.co_gia || !["don_gia","thanh_tien"].includes(k));
-  o.innerHTML =
-    ct.canh_bao.map(c=>`<div class="canh-bao">${esc(c)}</div>`).join("") +
-    `<div class="luoi">${ct.truong.map(t=>`<label><span>${esc(t.nhan)}</span><input type="text" data-truong="${t.khoa}" value="${esc(t.gia_tri)}"></label>`).join("")}</div>` +
-    (ct.truong_so.length ? `<div class="luoi bon">${ct.truong_so.map(t=>`<label><span>${esc(t.nhan)}</span><input type="text" data-truong-so="${t.khoa}" value="${esc(t.gia_tri)}"></label>`).join("")}</div>` : "") +
-    `<table class="sua"><thead><tr>${cot.map(([,t])=>`<th>${t}</th>`).join("")}<th>Vị trí trong file</th><th></th></tr></thead><tbody>` +
-    ct.dong.map((d,i)=>`<tr data-dong="${i}">${cot.map(([k])=>`<td><input type="text" data-cot="${k}" value="${esc(d[k])}"></td>`).join("")}<td class="vi-tri">${esc(d.nguon)}</td><td><button class="xoa" title="Xóa dòng" data-xoa="${i}">×</button></td></tr>`).join("") +
-    `</tbody></table><button class="nut-phu" id="them-dong">+ Thêm dòng</button>`;
-  o.querySelectorAll("[data-xoa]").forEach(b => b.onclick = () => { luuTab(); ct.dong.splice(+b.dataset.xoa,1); veNoiDungTab(); });
-  $("#them-dong").onclick = () => { luuTab(); ct.dong.push({ma_hang:"",ten_hang:"",don_vi:"",so_luong:"",don_gia:"",thanh_tien:"",nguon:""}); veNoiDungTab(); };
-}
-function luuTab(){
-  const ct = duLieu.hien_thi[tabDangMo], o = $("#noi-dung-tab");
-  if(!ct) return;
-  o.querySelectorAll("[data-truong]").forEach(i => ct.truong.find(t=>t.khoa===i.dataset.truong).gia_tri = i.value);
-  o.querySelectorAll("[data-truong-so]").forEach(i => ct.truong_so.find(t=>t.khoa===i.dataset.truongSo).gia_tri = i.value);
-  o.querySelectorAll("tr[data-dong]").forEach(tr => { const d = ct.dong[+tr.dataset.dong]; tr.querySelectorAll("[data-cot]").forEach(i => d[i.dataset.cot] = i.value); });
-}
-function banSua(){
-  luuTab(); const sua = {};
-  for(const [k, ct] of Object.entries(duLieu.hien_thi)){
-    if(!ct) continue;
-    sua[k] = { truong:Object.fromEntries(ct.truong.map(t=>[t.khoa,t.gia_tri])),
-               truong_so:Object.fromEntries(ct.truong_so.map(t=>[t.khoa,t.gia_tri])), dong:ct.dong };
-  }
-  return sua;
-}
-
-// ---------- bước 3: đối chiếu
-$("#nut-doi-chieu").onclick = async () => {
-  baoLoi(""); const nut = $("#nut-doi-chieu"); dangChay(nut, true, "Đang đối chiếu...");
-  try{
-    ketQua = await (await goiApi("/api/doi-chieu", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({bo_chung_tu:duLieu.bo_chung_tu, sua:banSua(), xac_nhan:$("#xac-nhan").checked,
-                           dung_llm:duLieu.dung_llm, bat_dau:duLieu.bat_dau})})).json();
-    veKetQua(); veBuoc(3); $("#khung-du-lieu").open = false;
-    $("#buoc-3").scrollIntoView({behavior:"smooth"});
-  }catch(e){ baoLoi(e.message); }
-  dangChay(nut, false, "Đối chiếu và điều tra");
-};
-
-function veKetQua(){
-  const k = ketQua, [chu, nen] = MAU_QD[k.quyet_dinh];
-  $("#buoc-3").classList.remove("an");
-  $("#ket-luan").innerHTML = `<div class="ket-luan" style="background:${nen};border-color:${chu}">
-      <div class="nhan" style="color:${chu}">Đề xuất</div><div class="qd" style="color:${chu}">${esc(k.ten_quyet_dinh)}</div>
-      <div>${esc(k.tom_tat)}</div>${k.ly_do_phu.length?`<ul>${k.ly_do_phu.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}</div>`;
-  $("#so-tien").innerHTML = `<div><span>Hóa đơn đòi</span><b>${k.hoa_don_doi}</b></div><div><span>Nên trả theo hàng đã nhận</span><b>${k.nen_tra}</b></div><div><span>Chênh lệch</span><b>${k.chenh_lech}</b></div>`;
-  if(!k.diem_lech.length){
-    const cau = k.quyet_dinh === "CHUYEN_NGUOI_KIEM_TRA" ? "Chưa thống kê được vì thiếu chứng từ hoặc máy đọc chưa chắc chắn." : "Không có sai lệch nào giữa ba chứng từ.";
-    $("#bang-lech").innerHTML = `<div class="the">${cau}</div>`;
-  } else {
-    $("#bang-lech").innerHTML = `<table class="lech"><tr><th style="width:6%">Mã</th><th style="width:15%">Loại lệch</th><th style="width:25%">Mô tả</th><th style="width:14%">Kết luận</th><th>Chi tiết</th></tr>` +
-      k.diem_lech.map(d => { const [c,n] = MAU_TT[d.trang_thai] || ["#555","#eee"];
-        const cc = d.can_cu.map(x => (x.vi_tri?`<code>${esc(x.vi_tri)}</code> `:"") + esc(x.van_ban)).join("<br>");
-        return `<tr><td><b>${d.ma}</b></td><td><b>${esc(d.loai)}</b></td><td>${esc(d.mo_ta)}</td>
-          <td><span class="chip" style="color:${c};background:${n}">${esc(d.trang_thai_ten)}</span></td>
-          <td>${esc(d.ly_do)}${cc?`<div class="can-cu">Căn cứ:<br>${cc}</div>`:""}</td></tr>`; }).join("") + `</table>`;
-  }
-  $("#khung-email").classList.toggle("an", !k.email); $("#email").value = k.email || "";
-  $("#khung-nhat-ky").classList.toggle("an", !k.nhat_ky.length);
-  $("#nhat-ky").innerHTML = k.nhat_ky.map(n=>`<li>${esc(n)}</li>`).join("");
-  $("#che-do").textContent = `Chế độ: ${k.che_do} · Thời gian xử lý: ${k.thoi_gian} giây`;
-}
-
-$("#nut-chep").onclick = async () => { await navigator.clipboard.writeText($("#email").value); $("#nut-chep").textContent = "Đã chép"; setTimeout(()=>$("#nut-chep").textContent="Chép nội dung",1500); };
-
-$("#nut-pdf").onclick = async () => {
-  const nut = $("#nut-pdf"); dangChay(nut, true, "Đang tạo PDF...");
-  try{
-    const r = await goiApi("/api/pdf", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(ketQua.ket_qua_goc)});
-    const url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
-    a.href = url; a.download = ketQua.ten_file_pdf; a.click(); setTimeout(()=>URL.revokeObjectURL(url), 2000);
-  }catch(e){ baoLoi(e.message); }
-  dangChay(nut, false, "Tải phiếu kết quả (PDF)");
-};
-
-khoiTao();
+      return JSON.parse(goiPython("api_doc", bo_mau || "", JSON.stringify(ten), !!dung_llm));
+    },
+    async doiChieu(yc) { return JSON.parse(goiPython("api_doi_chieu", JSON.stringify(yc))); },
+    async pdf(kq) { const b = goiPython("api_pdf", JSON.stringify(kq)); const u8 = b.toJs(); b.destroy(); return new Blob([u8], {type: "application/pdf"}); },
+  };
+})();
 </script>
+<script src="public/app.js"></script>
 </body>
 </html>
