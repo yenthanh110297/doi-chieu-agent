@@ -1,0 +1,260 @@
+[
+  {
+    "bo": "BO01",
+    "nhom": "khop",
+    "mo_ta": "Lớp đặt 50 phần gà, giao đủ, hóa đơn đúng",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO02",
+    "nhom": "khop",
+    "mo_ta": "Văn phòng phẩm 3 mặt hàng khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO03",
+    "nhom": "khop",
+    "mo_ta": "Nước suối 20 thùng khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO04",
+    "nhom": "khop",
+    "mo_ta": "Bao bì 2 mặt hàng khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO05",
+    "nhom": "khop",
+    "mo_ta": "Số lượng lẻ 12,5 kg khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO06",
+    "nhom": "khop",
+    "mo_ta": "Thuế suất 10% khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO07",
+    "nhom": "khop",
+    "mo_ta": "Gà + nước ngọt khớp",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO08",
+    "nhom": "khop",
+    "mo_ta": "Nước 19L khớp, có lịch sử đơn cũ",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO09",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Giao 45/50 phần gà, hôm sau giao bù 5",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO10",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Giao thiếu 20 thùng nước, có phiếu giao bù đủ 20",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO11",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Giấy A4 tăng giá theo phụ lục hợp lệ",
+    "lech_ky_vong": [
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO12",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Gà tăng giá 35.000 theo phụ lục",
+    "lech_ky_vong": [
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO13",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Thiếu 5 cái, bù làm 2 đợt 2 + 3",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO14",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Văn phòng phẩm thiếu bút, có giao bù",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO15",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Vừa tăng giá theo phụ lục vừa giao bù",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU",
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO16",
+    "nhom": "lech_co_ly_do",
+    "mo_ta": "Giao thiếu nhưng hóa đơn chỉ tính số đã giao",
+    "lech_ky_vong": [
+      "GIAO_THIEU"
+    ],
+    "quyet_dinh_ky_vong": "CO_THE_THANH_TOAN"
+  },
+  {
+    "bo": "BO17",
+    "nhom": "lech_that",
+    "mo_ta": "Giao 45/50 phần gà, không có giao bù",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  },
+  {
+    "bo": "BO18",
+    "nhom": "lech_that",
+    "mo_ta": "Cơm gà tính 38.000, không có phụ lục",
+    "lech_ky_vong": [
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  },
+  {
+    "bo": "BO19",
+    "nhom": "lech_that",
+    "mo_ta": "Phụ lục giá chỉ hiệu lực sau ngày hóa đơn",
+    "lech_ky_vong": [
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  },
+  {
+    "bo": "BO20",
+    "nhom": "lech_that",
+    "mo_ta": "Phiếu giao bù mới hẹn, chưa giao",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  },
+  {
+    "bo": "BO21",
+    "nhom": "lech_that",
+    "mo_ta": "Giao bù chỉ 3/5 phần",
+    "lech_ky_vong": [
+      "GIAO_THIEU",
+      "HD_TINH_DU"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  },
+  {
+    "bo": "BO22",
+    "nhom": "lech_that",
+    "mo_ta": "Tiền thuế GTGT tính sai",
+    "lech_ky_vong": [
+      "SAI_VAT"
+    ],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO23",
+    "nhom": "lech_that",
+    "mo_ta": "Thành tiền dòng hàng nhân sai",
+    "lech_ky_vong": [
+      "SAI_THANH_TIEN"
+    ],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO24",
+    "nhom": "lech_that",
+    "mo_ta": "Hóa đơn có mặt hàng lạ không đặt",
+    "lech_ky_vong": [
+      "MAT_HANG_LA"
+    ],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO25",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Hóa đơn là ảnh scan, không có chữ",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO26",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Hóa đơn thiếu dòng tổng thanh toán",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO27",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Không có phiếu giao hàng",
+    "lech_ky_vong": [],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO28",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Hóa đơn ghi nhầm số đơn tham chiếu",
+    "lech_ky_vong": [
+      "LECH_THAM_CHIEU"
+    ],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO29",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Hóa đơn tính 55 phần, vượt số đặt 50",
+    "lech_ky_vong": [
+      "HD_TINH_DU",
+      "HD_VUOT_DON"
+    ],
+    "quyet_dinh_ky_vong": "CHUYEN_NGUOI_KIEM_TRA"
+  },
+  {
+    "bo": "BO30",
+    "nhom": "thieu_du_lieu",
+    "mo_ta": "Có phụ lục nhưng giá phụ lục khác giá hóa đơn",
+    "lech_ky_vong": [
+      "LECH_DON_GIA"
+    ],
+    "quyet_dinh_ky_vong": "HOI_LAI_NHA_CUNG_CAP"
+  }
+]

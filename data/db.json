@@ -1,0 +1,188 @@
+{
+  "phu_luc_gia": [
+    {
+      "so_phu_luc": "PL-MA-01",
+      "hop_dong": "HD-MA-01",
+      "nha_cung_cap": "Công ty TNHH Văn phòng phẩm Minh An",
+      "ma_hang": "VP01",
+      "gia_cu": 85000,
+      "gia_moi": 90000,
+      "hieu_luc_tu": "01/12/2026",
+      "nguon": "Phụ lục PL-MA-01 của hợp đồng HD-MA-01, mục 1"
+    },
+    {
+      "so_phu_luc": "PL-GA-01",
+      "hop_dong": "HD-GA-01",
+      "nha_cung_cap": "Tiệm Gà Chô Li Bi",
+      "ma_hang": "GA01",
+      "gia_cu": 33000,
+      "gia_moi": 35000,
+      "hieu_luc_tu": "03/12/2026",
+      "nguon": "Phụ lục PL-GA-01 của hợp đồng HD-GA-01, mục 1"
+    },
+    {
+      "so_phu_luc": "PL-HP-01",
+      "hop_dong": "HD-HP-01",
+      "nha_cung_cap": "Cửa hàng Bao bì Hưng Phát",
+      "ma_hang": "BB02",
+      "gia_cu": 18000,
+      "gia_moi": 19000,
+      "hieu_luc_tu": "01/12/2026",
+      "nguon": "Phụ lục PL-HP-01 của hợp đồng HD-HP-01, mục 1"
+    },
+    {
+      "so_phu_luc": "PL-SM-01",
+      "hop_dong": "HD-SM-01",
+      "nha_cung_cap": "Công ty CP Nước uống Suối Mát",
+      "ma_hang": "NU02",
+      "gia_cu": 65000,
+      "gia_moi": 70000,
+      "hieu_luc_tu": "15/12/2026",
+      "nguon": "Phụ lục PL-SM-01 của hợp đồng HD-SM-01, mục 1"
+    },
+    {
+      "so_phu_luc": "PL-HH-01",
+      "hop_dong": "HD-HH-01",
+      "nha_cung_cap": "Văn phòng phẩm Hồng Hà",
+      "ma_hang": "VP02",
+      "gia_cu": 45000,
+      "gia_moi": 47000,
+      "hieu_luc_tu": "01/12/2026",
+      "nguon": "Phụ lục PL-HH-01 của hợp đồng HD-HH-01, mục 1"
+    }
+  ],
+  "phieu_giao_bu": [
+    {
+      "so_phieu": "PGB-009",
+      "so_don": "PO-2026-009",
+      "nha_cung_cap": "Tiệm Gà Chô Li Bi",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "GA01",
+          "so_luong": 5
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-009, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-010",
+      "so_don": "PO-2026-010",
+      "nha_cung_cap": "Công ty CP Nước uống Suối Mát",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "NU01",
+          "so_luong": 20
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-010, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-013A",
+      "so_don": "PO-2026-013",
+      "nha_cung_cap": "Cửa hàng Bao bì Hưng Phát",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "BB01",
+          "so_luong": 2
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-013A, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-013B",
+      "so_don": "PO-2026-013",
+      "nha_cung_cap": "Cửa hàng Bao bì Hưng Phát",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "BB01",
+          "so_luong": 3
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-013B, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-014",
+      "so_don": "PO-2026-014",
+      "nha_cung_cap": "Công ty TNHH Văn phòng phẩm Minh An",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "VP02",
+          "so_luong": 2
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-014, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-015",
+      "so_don": "PO-2026-015",
+      "nha_cung_cap": "Cửa hàng Bao bì Hưng Phát",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "BB02",
+          "so_luong": 10
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-015, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-020",
+      "so_don": "PO-2026-020",
+      "nha_cung_cap": "Công ty Thực phẩm Sạch Xanh",
+      "ngay": "07/12/2026",
+      "trang_thai": "HEN_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "TP01",
+          "so_luong": 5
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-020, dòng 1"
+    },
+    {
+      "so_phieu": "PGB-021",
+      "so_don": "PO-2026-021",
+      "nha_cung_cap": "Tiệm Gà Chô Li Bi",
+      "ngay": "07/12/2026",
+      "trang_thai": "DA_GIAO",
+      "dong_hang": [
+        {
+          "ma_hang": "GA01",
+          "so_luong": 3
+        }
+      ],
+      "nguon": "Phiếu giao bù PGB-021, dòng 1"
+    }
+  ],
+  "lich_su_don": [
+    {
+      "so_don": "PO-2026-OLD1",
+      "ngay": "01/11/2026",
+      "ma_hang": "NU02",
+      "so_luong_dat": 15,
+      "so_luong_giao": 15,
+      "don_gia": 65000,
+      "nha_cung_cap": "Công ty CP Nước uống Suối Mát"
+    },
+    {
+      "so_don": "PO-2026-OLD2",
+      "ngay": "15/11/2026",
+      "ma_hang": "CB01",
+      "so_luong_dat": 50,
+      "so_luong_giao": 50,
+      "don_gia": 35000,
+      "nha_cung_cap": "Bếp Cơm Cô Ba"
+    }
+  ]
+}
