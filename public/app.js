@@ -45,22 +45,22 @@ const ic = (n, c = "") => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden=
 
 // logo tự vẽ: huy hiệu thành phố + hai "tai" trừu tượng + dòng sổ cái
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true">
-  <path d="M13 3c2 0 3 3 3 8v4h-6v-4c0-5 1-8 3-8z" fill="#45B5AA"/>
-  <path d="M27 3c-2 0-3 3-3 8v4h6v-4c0-5-1-8-3-8z" fill="#F4A340"/>
-  <path d="M20 12 7 16v9c0 7 6 11 13 13 7-2 13-6 13-13v-9z" fill="#247BA0"/>
+  <path d="M13 3c2 0 3 3 3 8v4h-6v-4c0-5 1-8 3-8z" fill="#9DBF8A"/>
+  <path d="M27 3c-2 0-3 3-3 8v4h6v-4c0-5-1-8-3-8z" fill="#E2C48C"/>
+  <path d="M20 12 7 16v9c0 7 6 11 13 13 7-2 13-6 13-13v-9z" fill="#4F7F52"/>
   <path d="M13 22h14M13 26.5h14M13 31h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
-const SKYLINE = `<svg class="skyline" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#3B5B86" stroke-width="1.4">
+const SKYLINE = `<svg class="skyline" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#4E7356" stroke-width="1.4">
   <path d="M0 55h200"/><path d="M6 55V30h14v25M24 55V18h10l4 6v31M42 55V36h12v19M58 55V10h8v-6h4v6h8v45M82 55V28l10-8 10 8v27M106 55V22h18v33M128 55V34h10v21M142 55V14l9-8 9 8v41M164 55V26h14v29M182 55V38h12v17"/>
   <path d="M62 18h12M62 26h12M62 34h12M110 30h10M110 38h10M146 22h10M146 30h10"/></svg>`;
 const EMPTY_ART = `<svg class="art" viewBox="0 0 120 84" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M8 76h104" stroke="#CBD5E1" stroke-width="2"/>
-  <path d="M16 76V40h18v36M38 76V24h16v52M58 76V46h14v30M76 76V30h20v46" stroke="#CBD5E1" stroke-width="2"/>
-  <circle cx="84" cy="30" r="13" fill="#fff" stroke="#247BA0" stroke-width="3"/><path d="m93 39 10 10" stroke="#247BA0" stroke-width="4"/>
-  <path d="M79 30h10M84 25v10" stroke="#45B5AA" stroke-width="2.5"/></svg>`;
+  <path d="M8 76h104" stroke="#D9CDB2" stroke-width="2"/>
+  <path d="M16 76V40h18v36M38 76V24h16v52M58 76V46h14v30M76 76V30h20v46" stroke="#D9CDB2" stroke-width="2"/>
+  <circle cx="84" cy="30" r="13" fill="#fff" stroke="#2F5D3A" stroke-width="3"/><path d="m93 39 10 10" stroke="#2F5D3A" stroke-width="4"/>
+  <path d="M79 30h10M84 25v10" stroke="#C9963F" stroke-width="2.5"/></svg>`;
 const STAMP = {
-  success: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#45B5AA" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#45B5AA" stroke-width="3"/><path d="m30 43 8 8 16-17" fill="none" stroke="#1F7A71" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  warning: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#F4A340" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#F4A340" stroke-width="3"/><rect x="28" y="32" width="28" height="20" rx="3" fill="none" stroke="#9A5B07" stroke-width="3.5"/><path d="m28 34 14 10 14-10" fill="none" stroke="#9A5B07" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
-  error: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#D9534F" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#D9534F" stroke-width="3"/><circle cx="42" cy="38" r="7" fill="none" stroke="#B03A36" stroke-width="3.5"/><path d="M30 56a12 12 0 0 1 24 0" fill="none" stroke="#B03A36" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  success: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#6E9A62" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#6E9A62" stroke-width="3"/><path d="m30 43 8 8 16-17" fill="none" stroke="#2F5D3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  warning: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#C9963F" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#C9963F" stroke-width="3"/><rect x="28" y="32" width="28" height="20" rx="3" fill="none" stroke="#8A5A00" stroke-width="3.5"/><path d="m28 34 14 10 14-10" fill="none" stroke="#8A5A00" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+  error: `<svg class="stamp" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="#B4473A" stroke-width="3" stroke-dasharray="4 5"/><circle cx="42" cy="42" r="28" fill="#fff" stroke="#B4473A" stroke-width="3"/><circle cx="42" cy="38" r="7" fill="none" stroke="#9A3324" stroke-width="3.5"/><path d="M30 56a12 12 0 0 1 24 0" fill="none" stroke="#9A3324" stroke-width="3.5" stroke-linecap="round"/></svg>`,
 };
 
 // ---------------------------------------------------------------- tên gọi
@@ -345,7 +345,7 @@ function theChungTu(kq) {
 function danhSachLech(kq) {
   if (!kq.diem_lech.length) return `<div class="empty" style="padding:32px">${EMPTY_ART}<h3>Không có điểm lệch</h3><p>${kq.quyet_dinh === "CHUYEN_NGUOI_KIEM_TRA" ? "Chưa so khớp được vì thiếu chứng từ hoặc máy đọc chưa chắc chắn." : "Ba chứng từ khớp nhau ở mọi dòng."}</p></div>`;
   return kq.diem_lech.map(d => {
-    const mau = {DA_GIAI_THICH: ["var(--success-bg)", "var(--success-ink)"], CAN_HOI_NCC: ["var(--warning-bg)", "var(--warning-ink)"], DANG_NGO: ["var(--error-bg)", "var(--error-ink)"]}[d.trang_thai] || ["#EEF2F6", "var(--text-2)"];
+    const mau = {DA_GIAI_THICH: ["var(--success-bg)", "var(--success-ink)"], CAN_HOI_NCC: ["var(--warning-bg)", "var(--warning-ink)"], DANG_NGO: ["var(--error-bg)", "var(--error-ink)"]}[d.trang_thai] || ["#EFE7D5", "var(--text-2)"];
     return `<article class="ev"><div class="ma" style="background:${mau[0]};color:${mau[1]}">${esc(d.ma)}</div><div>
       <h4>${esc(d.loai)} ${badgeTt(d.trang_thai)}</h4><p>${esc(d.mo_ta)}</p>
       ${d.ly_do ? `<div class="reason"><b>Kết luận:</b> ${esc(d.ly_do)}</div>` : ""}
@@ -401,7 +401,7 @@ function trangInvestigation() {
     `<div class="grid g4" style="margin-bottom:var(--s4)">${kpi("info", "layers", "Điểm lệch", kq.diem_lech.length)}${kpi("success", "checkCircle", "Đã giải thích", d.DA_GIAI_THICH)}${kpi("warning", "help", "Cần hỏi nhà cung cấp", d.CAN_HOI_NCC)}${kpi("error", "alert", "Đáng ngờ", d.DANG_NGO)}</div>` +
     theChungTu(kq) +
     `<section class="card" aria-labelledby="h-ss"><div class="card-head"><h3 id="h-ss">So sánh PO · Phiếu giao · Hóa đơn</h3>
-      <div class="right legend"><span><i style="background:var(--success-bg);border:1px solid #B9E2DD"></i>Lệch đã giải thích</span><span><i style="background:var(--warning-bg);border:1px solid #F8D7A6"></i>Cần hỏi NCC</span><span><i style="background:var(--error-bg);border:1px solid #F1C1BF"></i>Đáng ngờ</span></div></div>
+      <div class="right legend"><span><i style="background:var(--success-bg);border:1px solid #BFD3B5"></i>Lệch đã giải thích</span><span><i style="background:var(--warning-bg);border:1px solid #EBD3A4"></i>Cần hỏi NCC</span><span><i style="background:var(--error-bg);border:1px solid #E8C0B5"></i>Đáng ngờ</span></div></div>
       ${kq.bang_so_sanh.length ? bangSoSanh(kq) : `<div class="card-pad muted">Chưa có dòng hàng nào đọc được.</div>`}</section>
     <div class="split" style="margin-top:var(--s4)">
       <section class="card" aria-labelledby="h-ev"><div class="card-head"><h3 id="h-ev">Điểm lệch và bằng chứng</h3><span class="sub">Trích nguyên văn dòng trong chứng từ</span></div>${danhSachLech(kq)}</section>
