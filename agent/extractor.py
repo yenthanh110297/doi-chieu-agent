@@ -76,9 +76,13 @@ _RE_GIONG_DONG_HANG = re.compile(rf"^\d+\s+{_MA}\b")
 # phiếu giao/hóa đơn thì đó là số đơn tham chiếu.
 _NHAN = {
     "so_chung_tu": ["so chung tu", "so ct", "ma chung tu", "so phieu giao hang", "so phieu giao",
-                    "so phieu xuat kho", "so phieu", "ma phieu", "phieu giao hang so", "phieu so",
-                    "so hoa don", "so hd", "ma hoa don", "hoa don so", "so",
-                    "invoice no", "invoice number", "delivery note no", "dn no", "document no"],
+                    "so phieu xuat kho", "so phieu", "ma phieu", "phieu giao hang so", "phieu so", "so",
+                    "delivery note no", "dn no", "document no"],
+    # "HD": trên hóa đơn là số của chính nó; trên chứng từ khác là số hóa đơn được tham chiếu
+    "HD": ["so hoa don", "so hd", "ma hoa don", "hoa don so", "invoice no", "invoice number",
+           "hoa don kem theo", "so hoa don kem theo", "hoa don di kem", "kem theo hoa don", "kem hoa don",
+           "hoa don tham chieu", "so hoa don tham chieu", "theo hoa don so", "theo hoa don", "invoice ref",
+           "ref invoice", "related invoice"],
     "DON": ["so don dat hang", "ma don dat hang", "don dat hang so", "so don hang", "ma don hang",
             "don hang so", "so don mua hang", "so po", "po so", "so don", "ma don",
             "po no", "po number", "purchase order no", "order no", "order number"],
@@ -133,11 +137,13 @@ def _doc_dau_trang(dong: str, loai: LoaiChungTu) -> dict[str, object]:
         truong = _NHAN_SANG_TRUONG[m[1]]
         if truong == "DON":
             truong = "so_chung_tu" if loai == LoaiChungTu.DON_DAT_HANG else "so_don_tham_chieu"
+        elif truong == "HD":
+            truong = "so_chung_tu" if loai == LoaiChungTu.HOA_DON else "so_hoa_don_tham_chieu"
         dau, cuoi = m.end(), (khop[i + 1].start() if i + 1 < len(khop) else len(chuan))
         if dau >= cuoi:
             continue
         gia_tri = dong[vi_tri[dau]: vi_tri[cuoi - 1] + 1].strip(" .,;|-")
-        if truong in ("so_chung_tu", "so_don_tham_chieu", "hop_dong"):
+        if truong in ("so_chung_tu", "so_don_tham_chieu", "so_hoa_don_tham_chieu", "hop_dong"):
             ma = next((t for t in re.findall(r"[^\W_][\w/.\-#]*", gia_tri)
                        if re.search(r"\d", t)), None)
             if ma:
@@ -330,6 +336,8 @@ _CONG_CU_DIEN_FORM = {
             "so_chung_tu": {"type": ["string", "null"]},
             "so_don_tham_chieu": {"type": ["string", "null"],
                                   "description": "Số đơn đặt hàng mà phiếu giao/hóa đơn tham chiếu tới"},
+            "so_hoa_don_tham_chieu": {"type": ["string", "null"],
+                                      "description": "Chỉ với phiếu giao: số hóa đơn kèm theo, nếu phiếu có ghi"},
             "ngay": {"type": ["string", "null"], "description": "dd/mm/yyyy"},
             "nha_cung_cap": {"type": ["string", "null"]},
             "hop_dong": {"type": ["string", "null"]},
@@ -407,7 +415,7 @@ def trich_xuat_llm(van_ban: VanBanPDF, loai: LoaiChungTu) -> ChungTu:
         ct.canh_bao.append("LLM không trả về form.")
         return ct
 
-    for k in ("so_chung_tu", "so_don_tham_chieu", "ngay", "nha_cung_cap", "hop_dong"):
+    for k in ("so_chung_tu", "so_don_tham_chieu", "so_hoa_don_tham_chieu", "ngay", "nha_cung_cap", "hop_dong"):
         setattr(ct, k, du_lieu.get(k) or None)
     ct.tong_tien_hang = doc_so(du_lieu.get("tong_tien_hang"))
     ct.tien_thue = doc_so(du_lieu.get("tien_thue"))
@@ -447,7 +455,8 @@ _BAT_BUOC = {
 
 
 TEN_TRUONG = {
-    "so_chung_tu": "số chứng từ", "so_don_tham_chieu": "số đơn tham chiếu", "ngay": "ngày",
+    "so_chung_tu": "số chứng từ", "so_don_tham_chieu": "số đơn tham chiếu",
+    "so_hoa_don_tham_chieu": "số hóa đơn kèm theo", "ngay": "ngày",
     "nha_cung_cap": "nhà cung cấp", "hop_dong": "số hợp đồng", "tong_tien_hang": "tổng tiền hàng",
     "thue_suat": "thuế suất", "tien_thue": "tiền thuế", "tong_thanh_toan": "tổng thanh toán",
 }

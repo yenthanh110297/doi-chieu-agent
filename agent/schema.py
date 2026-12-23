@@ -50,6 +50,7 @@ class ChungTu(BaseModel):
     loai: LoaiChungTu
     so_chung_tu: Optional[str] = None
     so_don_tham_chieu: Optional[str] = None  # phiếu giao/hóa đơn ghi tham chiếu tới số đơn nào
+    so_hoa_don_tham_chieu: Optional[str] = None  # phiếu giao ghi "hóa đơn kèm theo" số nào
     ngay: Optional[str] = None  # dd/mm/yyyy
     nha_cung_cap: Optional[str] = None
     hop_dong: Optional[str] = None
@@ -168,7 +169,7 @@ TEN_LOAI_LECH = {
     LoaiLech.SAI_VAT: "Sai tiền thuế GTGT",
     LoaiLech.MAT_HANG_LA: "Mặt hàng không có trong đơn",
     LoaiLech.THIEU_MAT_HANG: "Tính tiền hàng chưa giao",
-    LoaiLech.LECH_THAM_CHIEU: "Sai số đơn / nhà cung cấp",
+    LoaiLech.LECH_THAM_CHIEU: "Sai tham chiếu chứng từ",
 }
 
 TEN_TRANG_THAI = {

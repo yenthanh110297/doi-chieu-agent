@@ -75,6 +75,15 @@ def so_khop(bo: BoChungTu) -> list[DiemLech]:
                  ky_vong=po.nha_cung_cap, thuc_te=ct.nha_cung_cap,
                  bang_chung=[ct.nguon_truong.get("nha_cung_cap"), po.nguon_truong.get("nha_cung_cap")])
 
+    # --- phiếu giao ghi "hóa đơn kèm theo" khác số hóa đơn nhận được
+    if pg and hd and pg.so_hoa_don_tham_chieu and hd.so_chung_tu and \
+            khoa_so_sanh(pg.so_hoa_don_tham_chieu) != khoa_so_sanh(hd.so_chung_tu):
+        them(LoaiLech.LECH_THAM_CHIEU,
+             f"Phiếu giao ghi hóa đơn kèm theo là {pg.so_hoa_don_tham_chieu}, nhưng hóa đơn nhận được "
+             f"là {hd.so_chung_tu}. Có thể hóa đơn này không đi cùng lô hàng đã giao.",
+             ky_vong=pg.so_hoa_don_tham_chieu, thuc_te=hd.so_chung_tu,
+             bang_chung=[pg.nguon_truong.get("so_hoa_don_tham_chieu"), hd.nguon_truong.get("so_chung_tu")])
+
     dat, giao, tinh = _gop_theo_ma(po), _gop_theo_ma(pg), _gop_theo_ma(hd)
 
     # --- mặt hàng lạ

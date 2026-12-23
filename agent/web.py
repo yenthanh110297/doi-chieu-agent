@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 from . import llm
-from .extractor import TEN_TRUONG, doc_so, kiem_tra_chung_tu
+from .extractor import TEN_TRUONG, doc_so, khoa_so_sanh, kiem_tra_chung_tu
 from .matcher import fmt
 from .pipeline import doc_va_trich_xuat, doi_chieu
 from .report import tom_tat_ket_luan
@@ -39,6 +39,8 @@ def _hien_thi_chung_tu(bo: BoChungTu) -> dict:
         truong = ["so_chung_tu", "so_don_tham_chieu", "ngay", "nha_cung_cap", "hop_dong"]
         if loai == LoaiChungTu.DON_DAT_HANG:
             truong.remove("so_don_tham_chieu")
+        if loai == LoaiChungTu.PHIEU_GIAO:
+            truong.insert(2, "so_hoa_don_tham_chieu")
         so = []
         if loai == LoaiChungTu.HOA_DON:
             so = ["tong_tien_hang", "thue_suat", "tien_thue", "tong_thanh_toan"]
@@ -198,6 +200,9 @@ def _du_lieu_hien_thi_them(kq: KetQua) -> dict:
             "so_don": po.so_chung_tu if po else None, "nha_cung_cap": po.nha_cung_cap if po else None,
             "ngay_don": po.ngay if po else None, "so_phieu_giao": pg.so_chung_tu if pg else None,
             "ngay_giao": pg.ngay if pg else None, "so_hoa_don": hd.so_chung_tu if hd else None,
+            "hoa_don_kem_theo": pg.so_hoa_don_tham_chieu if pg else None,
+            "lech_hoa_don_kem_theo": bool(pg and hd and pg.so_hoa_don_tham_chieu and hd.so_chung_tu and
+                                          khoa_so_sanh(pg.so_hoa_don_tham_chieu) != khoa_so_sanh(hd.so_chung_tu)),
             "ngay_hoa_don": hd.ngay if hd else None, "thue_suat": fmt(hd.thue_suat * 100) + "%"
             if hd and hd.thue_suat is not None else None,
             "lech_tham_chieu": tong_lech.get("tham_chieu", ""),
