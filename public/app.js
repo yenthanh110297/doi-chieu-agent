@@ -338,8 +338,8 @@ function theChungTu(kq) {
   const o = (nhan, gt, lech) => `<dt>${nhan}</dt><dd${lech ? ` style="color:var(--error-ink);font-weight:600"` : ""}>${esc(gt || "–")}</dd>`;
   return `<div class="grid g3" style="margin-bottom:var(--s4)">
     <div class="card card-pad"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${ic("cart")}<b>Purchase Order</b></div><dl class="meta">${o("Số đơn", t.so_don)}${o("Ngày", t.ngay_don)}${o("Nhà cung cấp", t.nha_cung_cap)}</dl></div>
-    <div class="card card-pad"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${ic("truck")}<b>Delivery Note</b></div><dl class="meta">${o("Số phiếu", t.so_phieu_giao)}${o("Ngày giao", t.ngay_giao)}</dl></div>
-    <div class="card card-pad"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${ic("receipt")}<b>Invoice</b>${lechTc ? `<span style="margin-left:auto">${badgeTt(lechTc)}</span>` : ""}</div><dl class="meta">${o("Số hóa đơn", t.so_hoa_don)}${o("Ngày", t.ngay_hoa_don)}${o("Thuế suất", t.thue_suat)}</dl></div></div>`;
+    <div class="card card-pad"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${ic("truck")}<b>Delivery Note</b></div><dl class="meta">${o("Số phiếu", t.so_phieu_giao)}${o("Ngày giao", t.ngay_giao)}${t.hoa_don_kem_theo ? o("Hóa đơn kèm theo", t.hoa_don_kem_theo, t.lech_hoa_don_kem_theo) : ""}</dl></div>
+    <div class="card card-pad"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">${ic("receipt")}<b>Invoice</b>${lechTc ? `<span style="margin-left:auto">${badgeTt(lechTc)}</span>` : ""}</div><dl class="meta">${o("Số hóa đơn", t.so_hoa_don, t.lech_hoa_don_kem_theo)}${o("Ngày", t.ngay_hoa_don)}${o("Thuế suất", t.thue_suat)}</dl></div></div>`;
 }
 
 function danhSachLech(kq) {
