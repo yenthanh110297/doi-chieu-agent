@@ -29,11 +29,16 @@ def doc_so(chuoi: str | int | float | Decimal | None) -> Decimal | None:
         return Decimal(chuoi)
     if isinstance(chuoi, float):
         return Decimal(str(chuoi))
-    s = str(chuoi).strip().replace(" ", "").replace("đ", "").replace("VND", "").rstrip("%")
+    s = re.sub(r"(?i)\s|vnđ|vnd|đồng|đ|₫|%", "", str(chuoi).strip())
     if not s:
         return None
-    if "," in s and "." in s:          # 1.650.000,50
-        s = s.replace(".", "").replace(",", ".")
+    if "," in s and "." in s:
+        if s.rfind(",") > s.rfind("."):  # 1.650.000,50 (kiểu Việt Nam)
+            s = s.replace(".", "").replace(",", ".")
+        else:                             # 1,650,000.50 (kiểu Anh)
+            s = s.replace(",", "")
+    elif re.fullmatch(r"\d{1,3}(,\d{3})+", s):  # 1,650,000 hoặc 33,000
+        s = s.replace(",", "")
     elif "," in s:                      # 12,5
         s = s.replace(",", ".")
     elif s.count(".") >= 1 and re.fullmatch(r"\d{1,3}(\.\d{3})+", s):  # 1.650.000
@@ -72,32 +77,38 @@ _RE_GIONG_DONG_HANG = re.compile(rf"^\d+\s+{_MA}\b")
 _NHAN = {
     "so_chung_tu": ["so chung tu", "so ct", "ma chung tu", "so phieu giao hang", "so phieu giao",
                     "so phieu xuat kho", "so phieu", "ma phieu", "phieu giao hang so", "phieu so",
-                    "so hoa don", "so hd", "ma hoa don", "hoa don so", "so"],
+                    "so hoa don", "so hd", "ma hoa don", "hoa don so", "so",
+                    "invoice no", "invoice number", "delivery note no", "dn no", "document no"],
     "DON": ["so don dat hang", "ma don dat hang", "don dat hang so", "so don hang", "ma don hang",
-            "don hang so", "so don mua hang", "so po", "po so"],
+            "don hang so", "so don mua hang", "so po", "po so", "so don", "ma don",
+            "po no", "po number", "purchase order no", "order no", "order number"],
     "so_don_tham_chieu": ["so don tham chieu", "ma don tham chieu", "don hang tham chieu", "don tham chieu",
-                          "tham chieu don dat hang", "tham chieu don hang", "tham chieu", "theo don dat hang",
+                          "tham chieu don dat hang", "tham chieu don hang", "tham chieu", "theo don dat hang so", "theo don dat hang",
+                          "can cu don dat hang so", "can cu don hang so", "don tham chieu so",
                           "theo don hang so", "theo don hang", "theo don", "can cu don dat hang",
-                          "can cu don hang", "kem theo don hang", "thuoc don hang"],
+                          "can cu don hang", "kem theo don hang", "thuoc don hang",
+                          "ref po", "po ref", "reference po", "po reference"],
     "ngay": ["ngay chung tu", "ngay lap phieu", "ngay lap", "ngay dat hang", "ngay giao hang", "ngay giao",
-             "ngay hoa don", "ngay xuat hoa don", "ngay xuat", "ngay"],
+             "ngay hoa don", "ngay xuat hoa don", "ngay xuat", "ngay nhan hang", "ngay nhan", "ngay",
+             "invoice date", "delivery date", "order date", "date"],
     "nha_cung_cap": ["ten nha cung cap", "nha cung cap", "ncc", "don vi ban hang", "don vi ban", "ben ban",
-                     "nguoi ban"],
+                     "nguoi ban", "supplier", "vendor", "seller"],
     "hop_dong": ["so hop dong", "hop dong so", "hop dong"],
     "tong_tien_hang": ["tong tien hang", "tong cong tien hang", "cong tien hang", "tong tien truoc thue",
-                       "thanh tien truoc thue", "tien hang"],
-    "thue_suat": ["thue suat gtgt", "thue suat vat", "thue suat"],
-    "tien_thue": ["tien thue gtgt", "tien thue vat", "tien thue"],
+                       "thanh tien truoc thue", "tien hang", "cong tien hang hoa, dich vu", "subtotal", "sub total"],
+    "thue_suat": ["thue suat gtgt", "thue suat vat", "thue suat", "vat rate", "tax rate"],
+    "tien_thue": ["tien thue gtgt", "tien thue vat", "tien thue", "thue gtgt", "vat amount", "vat", "tax"],
     "tong_thanh_toan": ["tong thanh toan", "tong cong thanh toan", "tong tien thanh toan",
-                        "tong so tien thanh toan", "tong cong"],
+                        "tong so tien thanh toan", "tong cong tien thanh toan", "tong cong", "tong tien", "grand total", "total amount",
+                        "total payment", "total"],
 }
 # Nhãn ngắn dễ trùng với chữ thường (vd. "Số 12 đường..."): bắt buộc có dấu ":" phía sau
 _CAN_HAI_CHAM = {"so", "ngay", "ncc", "tham chieu", "theo don", "tien hang", "tong cong", "tien thue",
-                 "hop dong", "thue suat", "phieu so", "ma phieu"}
+                 "hop dong", "thue suat", "phieu so", "ma phieu", "so don", "ma don", "date", "tong tien"}
 _NHAN_SANG_TRUONG = {n: t for t, ds in _NHAN.items() for n in ds}
 _RE_NHAN = re.compile(
     r"(?<![a-z0-9])(" + "|".join(re.escape(n) for n in sorted(_NHAN_SANG_TRUONG, key=len, reverse=True))
-    + r")(?![a-z0-9])\s*(?:\([^)]*\))?\s*([:：])?\s*")
+    + r")(?![a-z0-9])\s*(\([^)]*\))?\s*([:：])?\s*")
 _TRUONG_SO = {"tong_tien_hang", "thue_suat", "tien_thue", "tong_thanh_toan"}
 _RE_NGAY = re.compile(r"(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4})")
 _RE_NGAY_CHU = re.compile(r"ngay\s*(\d{1,2})\s*thang\s*(\d{1,2})\s*nam\s*(\d{4})")
@@ -116,7 +127,7 @@ def _bo_dau_co_vi_tri(s: str) -> tuple[str, list[int]]:
 def _doc_dau_trang(dong: str, loai: LoaiChungTu) -> dict[str, object]:
     """Đọc các cặp 'nhãn: giá trị' trên một dòng. Một dòng có thể chứa nhiều cặp."""
     chuan, vi_tri = _bo_dau_co_vi_tri(dong)
-    khop = [m for m in _RE_NHAN.finditer(chuan) if m[2] or m[1] not in _CAN_HAI_CHAM]
+    khop = [m for m in _RE_NHAN.finditer(chuan) if m[3] or m[1] not in _CAN_HAI_CHAM]
     ket_qua: dict[str, object] = {}
     for i, m in enumerate(khop):
         truong = _NHAN_SANG_TRUONG[m[1]]
@@ -127,7 +138,7 @@ def _doc_dau_trang(dong: str, loai: LoaiChungTu) -> dict[str, object]:
             continue
         gia_tri = dong[vi_tri[dau]: vi_tri[cuoi - 1] + 1].strip(" .,;|-")
         if truong in ("so_chung_tu", "so_don_tham_chieu", "hop_dong"):
-            ma = next((t for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9/._-]*", gia_tri)
+            ma = next((t for t in re.findall(r"[^\W_][\w/.\-#]*", gia_tri)
                        if re.search(r"\d", t)), None)
             if ma:
                 ket_qua.setdefault(truong, ma.rstrip("."))
@@ -139,7 +150,10 @@ def _doc_dau_trang(dong: str, loai: LoaiChungTu) -> dict[str, object]:
             so = doc_so((re.search(r"\d[\d.,]*", gia_tri) or [None])[0])
             if so is not None:
                 ket_qua.setdefault(truong, so / 100 if truong == "thue_suat" else so)
-        elif truong == "nha_cung_cap" and m[2] and re.search(r"[^\W\d_]", gia_tri):
+            pt = re.search(r"(\d+(?:[.,]\d+)?)\s*%", m[2] or "")
+            if truong == "tien_thue" and pt:  # "Tiền thuế GTGT (8%) 140.000" cũng cho biết thuế suất
+                ket_qua.setdefault("thue_suat", doc_so(pt[1]) / 100)
+        elif truong == "nha_cung_cap" and m[3] and re.search(r"[^\W\d_]", gia_tri):
             ket_qua.setdefault(truong, gia_tri)
     if "ngay" not in ket_qua:
         n = _RE_NGAY_CHU.search(chuan)
@@ -149,10 +163,109 @@ def _doc_dau_trang(dong: str, loai: LoaiChungTu) -> dict[str, object]:
 
 
 _TIEU_DE = {
-    LoaiChungTu.DON_DAT_HANG: "don dat hang",
-    LoaiChungTu.PHIEU_GIAO: "phieu giao hang",
-    LoaiChungTu.HOA_DON: "hoa don",
+    LoaiChungTu.DON_DAT_HANG: ("don dat hang", "don mua hang", "purchase order"),
+    LoaiChungTu.PHIEU_GIAO: ("phieu giao hang", "phieu giao", "bien ban giao", "phieu xuat kho", "delivery note",
+                             "delivery order"),
+    LoaiChungTu.HOA_DON: ("hoa don", "invoice"),
 }
+
+
+# ---------------------------------------------------------------- đọc bảng hàng theo dòng tiêu đề
+# Dòng tiêu đề (vd "STT Mã hàng Tên hàng ĐVT Số lượng Đơn giá Thành tiền") cho biết thứ tự các cột.
+# Mỗi dòng hàng được chia: các cột bên trái cột "tên" lấy từ đầu dòng, các cột bên phải lấy từ cuối dòng,
+# phần ở giữa là tên hàng. Nhờ vậy đọc được bảng thiếu cột STT, đổi thứ tự cột, có hay không có giá.
+
+_COT = {
+    "stt": ["stt", "tt", "no.", "#"],
+    "ma": ["ma hang hoa", "ma hang", "ma sp", "ma san pham", "ma vt", "ma vat tu", "ma so", "ma",
+           "item code", "sku", "code"],
+    "ten": ["ten hang hoa, dich vu", "ten hang hoa", "ten hang", "ten san pham", "ten vat tu", "dien giai",
+            "mo ta", "ten", "description", "item", "product"],
+    "dvt": ["don vi tinh", "dvt", "don vi", "unit", "uom"],
+    "sl": ["so luong giao", "so luong dat", "so luong thuc nhan", "so luong", "sl", "quantity", "qty"],
+    "gia": ["don gia", "gia ban", "gia", "unit price", "price"],
+    "tt": ["thanh tien", "amount", "line total", "tien"],
+}
+_COT_SANG_TEN = {n: c for c, ds in _COT.items() for n in ds}
+_RE_COT = re.compile(r"(?<![a-z0-9])(" + "|".join(re.escape(n) for n in sorted(_COT_SANG_TEN, key=len, reverse=True))
+                     + r")(?![a-z0-9])")
+_RE_SO = re.compile(r"^\d[\d.,]*$")
+_TIEN_TE = re.compile(r"(?i)^(đ|₫|vnd|vnđ|đồng)$")
+
+
+def _doc_tieu_de_bang(dong: str) -> list[str] | None:
+    """Trả về danh sách cột theo thứ tự nếu dòng là tiêu đề bảng hàng, ngược lại None."""
+    chuan = bo_dau(dong).replace("(", " ").replace(")", " ")
+    cot = []
+    for m in _RE_COT.finditer(chuan):
+        c = _COT_SANG_TEN[m[1]]
+        if c not in cot:
+            cot.append(c)
+    if "sl" in cot and "ma" in cot and len(cot) >= 3:
+        return cot
+    return None
+
+
+def _la_ma_hang(t: str, cho_phep_so: bool = False) -> bool:
+    """Mã hàng: GA01, ga-01, SP.001, VT/12, A1#2, 0001/HĐ, hoặc mã toàn số (10023) khi bảng có cột mã."""
+    if not re.fullmatch(r"[^\W_][\w./\-#]*", t) or len(t) > 30:
+        return False
+    if _RE_SO.match(t):  # toàn số: chỉ nhận khi đang ở đúng cột mã, và không giống số tiền có dấu chấm
+        return cho_phep_so and t.isdigit() and len(t) >= 3
+    return bool(re.search(r"\d", t)) or (t.isupper() and len(t) >= 2)
+
+
+def chuan_ma(ma: str) -> str:
+    """Mã hàng viết thống nhất: chữ in hoa, bỏ khoảng trắng."""
+    return re.sub(r"\s+", "", ma or "").upper()
+
+
+def khoa_so_sanh(ma: str | None) -> str:
+    """Khóa để so hai mã có phải một không: bỏ dấu, ký tự ngăn cách và số 0 đứng đầu mỗi cụm số.
+    Ví dụ GA-01, ga01, GA 1 đều thành GA1; PO/2026/001 và PO-2026-001 đều thành PO20261."""
+    cum = re.split(r"[\s\-_./#:]+", bo_dau(ma or "").upper())
+    return "".join(re.sub(r"(?<!\d)0+(?=\d)", "", c) for c in cum)
+
+
+def _thu_chia(tokens: list[str], cot: list[str]) -> dict | None:
+    if "ten" in cot:
+        i = cot.index("ten")
+        trai, phai = cot[:i], cot[i + 1:]
+        if len(tokens) < len(trai) + len(phai) + 1:
+            return None
+        gt = dict(zip(trai, tokens[:len(trai)]))
+        gt.update(dict(zip(phai, tokens[len(tokens) - len(phai):])))
+        gt["ten"] = " ".join(tokens[len(trai):len(tokens) - len(phai)])
+    else:
+        if len(tokens) != len(cot):
+            return None
+        gt = dict(zip(cot, tokens))
+    if not _la_ma_hang(gt.get("ma", ""), cho_phep_so=True):
+        return None
+    if "stt" in gt and not gt["stt"].isdigit():
+        return None
+    for c in ("sl", "gia", "tt"):
+        if c in gt and (not _RE_SO.match(gt[c]) or doc_so(gt[c]) is None):
+            return None
+    if "dvt" in gt and (_RE_SO.match(gt["dvt"]) or len(gt["dvt"]) > 12):
+        return None
+    return gt
+
+
+def _doc_dong_hang(dong: str, cot: list[str]) -> dict | None:
+    tokens = [t for t in dong.split() if not _TIEN_TE.match(t)]
+    tokens = [re.sub(r"(?i)(đ|₫)$", "", t) if re.match(r"\d", t) else t for t in tokens]
+    # thử đủ cột trước, rồi bỏ dần các cột hay bị thiếu (STT, ĐVT, thành tiền)
+    cac_cach = [cot]
+    for bo in (("stt",), ("dvt",), ("stt", "dvt"), ("tt",), ("stt", "tt")):
+        bien_the = [c for c in cot if c not in bo]
+        if bien_the != cot and bien_the not in cac_cach:
+            cac_cach.append(bien_the)
+    for c in cac_cach:
+        gt = _thu_chia(tokens, c)
+        if gt:
+            return gt
+    return None
 
 
 def trich_xuat_theo_mau(van_ban: VanBanPDF, loai: LoaiChungTu) -> ChungTu:
@@ -161,30 +274,47 @@ def trich_xuat_theo_mau(van_ban: VanBanPDF, loai: LoaiChungTu) -> ChungTu:
         ct.canh_bao.append("PDF không có chữ đánh máy (có thể là ảnh scan), không đọc được.")
         return ct
 
+    cot_bang: list[str] | None = None  # cột của bảng hàng đang đọc (sau khi gặp dòng tiêu đề)
     for d in van_ban.dong:
         nguon = Nguon(file=van_ban.file, trang=d.trang, dong=d.dong, van_ban=d.van_ban)
-        m = _RE_DONG_DU.match(d.van_ban) if loai != LoaiChungTu.PHIEU_GIAO else None
-        m2 = _RE_DONG_GIAO.match(d.van_ban) if loai == LoaiChungTu.PHIEU_GIAO else None
-        if m:
-            ct.dong_hang.append(DongHang(
-                ma_hang=m[2], ten_hang=m[3], don_vi=m[4], so_luong=doc_so(m[5]),
-                don_gia=doc_so(m[6]), thanh_tien=doc_so(m[7]), nguon=nguon))
+        tieu_de_bang = _doc_tieu_de_bang(d.van_ban)
+        if tieu_de_bang:
+            cot_bang = tieu_de_bang
             continue
-        if m2:
-            ct.dong_hang.append(DongHang(ma_hang=m2[2], ten_hang=m2[3], don_vi=m2[4],
-                                         so_luong=doc_so(m2[5]), nguon=nguon))
-            continue
-        if _RE_GIONG_DONG_HANG.match(d.van_ban):
-            ct.canh_bao.append(f"Dòng trông như dòng hàng nhưng không đọc được: '{d.van_ban}' "
-                               f"(trang {d.trang}, dòng {d.dong}).")
-            continue
+        if cot_bang:
+            gt = _doc_dong_hang(d.van_ban, cot_bang)
+            if gt:
+                ct.dong_hang.append(DongHang(
+                    ma_hang=chuan_ma(gt["ma"]), ten_hang=gt.get("ten", ""), don_vi=gt.get("dvt", ""),
+                    so_luong=doc_so(gt["sl"]), don_gia=doc_so(gt.get("gia")), thanh_tien=doc_so(gt.get("tt")),
+                    nguon=nguon))
+                continue
+            dau = d.van_ban.split()[:2]
+            if dau and any(_la_ma_hang(t) for t in dau) and re.search(r"\d", d.van_ban) \
+                    and not _doc_dau_trang(d.van_ban, loai):
+                ct.canh_bao.append(f"Dòng trông như dòng hàng nhưng không đọc được: '{d.van_ban}' "
+                                   f"(trang {d.trang}, dòng {d.dong}).")
+                continue
+        else:
+            # không có dòng tiêu đề: thử mẫu cũ (có STT ở đầu dòng)
+            m = _RE_DONG_DU.match(d.van_ban) if loai != LoaiChungTu.PHIEU_GIAO else None
+            m2 = _RE_DONG_GIAO.match(d.van_ban) if loai == LoaiChungTu.PHIEU_GIAO else None
+            if m:
+                ct.dong_hang.append(DongHang(
+                    ma_hang=m[2], ten_hang=m[3], don_vi=m[4], so_luong=doc_so(m[5]),
+                    don_gia=doc_so(m[6]), thanh_tien=doc_so(m[7]), nguon=nguon))
+                continue
+            if m2:
+                ct.dong_hang.append(DongHang(ma_hang=m2[2], ten_hang=m2[3], don_vi=m2[4],
+                                             so_luong=doc_so(m2[5]), nguon=nguon))
+                continue
         for truong, gia_tri in _doc_dau_trang(d.van_ban, loai).items():
             if getattr(ct, truong) is None:  # lấy lần xuất hiện đầu tiên
                 setattr(ct, truong, gia_tri)
                 ct.nguon_truong[truong] = nguon
 
     tieu_de = " ".join(bo_dau(d.van_ban) for d in van_ban.dong[:3])
-    if _TIEU_DE[loai] not in tieu_de:
+    if not any(t in tieu_de for t in _TIEU_DE[loai]):
         ct.canh_bao.append(f"Tiêu đề file không giống {TEN_LOAI[loai]}, có thể tải nhầm file.")
     return ct
 
@@ -297,7 +427,7 @@ def trich_xuat_llm(van_ban: VanBanPDF, loai: LoaiChungTu) -> ChungTu:
             ct.canh_bao.append(f"Không đọc được số lượng của mã {dh.get('ma_hang')}.")
             continue
         ct.dong_hang.append(DongHang(
-            ma_hang=str(dh.get("ma_hang", "")).strip(), ten_hang=dh.get("ten_hang") or "",
+            ma_hang=chuan_ma(str(dh.get("ma_hang", ""))), ten_hang=dh.get("ten_hang") or "",
             don_vi=dh.get("don_vi") or "", so_luong=so_luong, don_gia=doc_so(dh.get("don_gia")),
             thanh_tien=doc_so(dh.get("thanh_tien")), nguon=_doc_nhan(dh.get("nguon"), van_ban)))
 
@@ -343,7 +473,7 @@ def kiem_tra_chung_tu(ct: ChungTu) -> ChungTu:
             ct.canh_bao.append(f"Mã {dh.ma_hang}: không có dẫn chứng vị trí trong file.")
             continue
         so_trong_dong = cac_so_trong(dh.nguon.van_ban)
-        if dh.ma_hang not in dh.nguon.van_ban:
+        if khoa_so_sanh(dh.ma_hang) not in {khoa_so_sanh(t) for t in dh.nguon.van_ban.split()}:
             ct.canh_bao.append(f"Mã {dh.ma_hang}: dòng được dẫn chứng ({dh.nguon.mo_ta()}) không chứa mã này.")
         for ten, gt in (("số lượng", dh.so_luong), ("đơn giá", dh.don_gia), ("thành tiền", dh.thanh_tien)):
             if gt is not None and gt.normalize() not in so_trong_dong:
@@ -363,3 +493,19 @@ def kiem_tra_chung_tu(ct: ChungTu) -> ChungTu:
 def trich_xuat(van_ban: VanBanPDF, loai: LoaiChungTu, dung_llm: bool) -> ChungTu:
     ct = trich_xuat_llm(van_ban, loai) if dung_llm else trich_xuat_theo_mau(van_ban, loai)
     return kiem_tra_chung_tu(ct)
+
+
+def dong_bo_ma_hang(bo) -> None:
+    """Nếu phiếu giao/hóa đơn ghi mã hơi khác đơn đặt (GA-01 so với GA01, ga1 so với GA01),
+    đổi về đúng mã trên đơn đặt để các bước sau so được với nhau. Mã khác hẳn thì giữ nguyên."""
+    po = bo.don_dat_hang
+    if po is None:
+        return
+    goc = {}
+    for d in po.dong_hang:
+        goc.setdefault(khoa_so_sanh(d.ma_hang), d.ma_hang)
+    for ct in (bo.phieu_giao, bo.hoa_don):
+        for d in (ct.dong_hang if ct else []):
+            ma = goc.get(khoa_so_sanh(d.ma_hang))
+            if ma and ma != d.ma_hang:
+                d.ma_hang = ma

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import llm
 from .decision import gop_ket_luan, kiem_chung, quyet_dinh_cuoi, so_tien_nen_tra
-from .extractor import trich_xuat
+from .extractor import dong_bo_ma_hang, trich_xuat
 from .investigator import dieu_tra_llm, dieu_tra_mo_phong
 from .matcher import so_khop
 from .pdf_reader import doc_pdf
@@ -40,7 +40,9 @@ def doi_chieu(bo: BoChungTu, dung_llm: bool | None = None, db: str | Path = DB_M
     dung_llm = llm.co_llm() if dung_llm is None else dung_llm
     kho = KhoDuLieu(db)
 
-    # Bước 2: code so khớp
+    # Bước 2: code so khớp (trước đó thống nhất cách viết mã hàng giữa 3 chứng từ)
+    bo = bo.model_copy(deep=True)
+    dong_bo_ma_hang(bo)
     diem_lech = so_khop(bo)
 
     # Bước 3: chỉ điều tra khi có lệch và dữ liệu đọc được chắc chắn

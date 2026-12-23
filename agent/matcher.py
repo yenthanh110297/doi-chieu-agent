@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-from .extractor import bo_dau
+from .extractor import bo_dau, khoa_so_sanh
 from .schema import BoChungTu, ChungTu, DiemLech, DongHang, LoaiLech, Nguon
 
 DUNG_SAI_VAT = Decimal(1)  # cho phép lệch 1 đồng do làm tròn
@@ -63,7 +63,8 @@ def so_khop(bo: BoChungTu) -> list[DiemLech]:
     for ct in (pg, hd):
         if ct is None:
             continue
-        if ct.so_don_tham_chieu and po.so_chung_tu and ct.so_don_tham_chieu != po.so_chung_tu:
+        if ct.so_don_tham_chieu and po.so_chung_tu and \
+                khoa_so_sanh(ct.so_don_tham_chieu) != khoa_so_sanh(po.so_chung_tu):
             them(LoaiLech.LECH_THAM_CHIEU,
                  f"{ct.file} tham chiếu đơn {ct.so_don_tham_chieu}, nhưng đơn đặt là {po.so_chung_tu}.",
                  ky_vong=po.so_chung_tu, thuc_te=ct.so_don_tham_chieu,
