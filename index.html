@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M13 3c2 0 3 3 3 8v4h-6v-4c0-5 1-8 3-8z' fill='%239DBF8A'/%3E%3Cpath d='M27 3c-2 0-3 3-3 8v4h6v-4c0-5-1-8-3-8z' fill='%23E2C48C'/%3E%3Cpath d='M20 12 7 16v9c0 7 6 11 13 13 7-2 13-6 13-13v-9z' fill='%234F7F52'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="public/app.css">
+<link rel="stylesheet" href="public/app.css?v=20261223">
 </head>
 <body>
 <noscript>Trang này cần bật JavaScript.</noscript>
@@ -23,7 +23,7 @@
   const trangThai = (muc, chu) => baoTrangThai(muc, chu);
 
   function napScript(src) { return new Promise((ok, loi) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => loi(new Error("Không tải được " + src)); document.head.appendChild(s); }); }
-  async function taiFile(p) { const r = await fetch(p); if (!r.ok) throw new Error("Thiếu file " + p + " trên trang web"); return new Uint8Array(await r.arrayBuffer()); }
+  async function taiFile(p) { const r = await fetch(p, {cache: "no-cache"}); if (!r.ok) throw new Error("Thiếu file " + p + " trên trang web"); return new Uint8Array(await r.arrayBuffer()); }
 
   async function khoiDong() {
     await new Promise(r => setTimeout(r, 0));  // chờ giao diện đăng ký nhận trạng thái
@@ -95,6 +95,6 @@ def api_pdf(s):
   };
 })();
 </script>
-<script src="public/app.js"></script>
+<script src="public/app.js?v=20261223"></script>
 </body>
 </html>
